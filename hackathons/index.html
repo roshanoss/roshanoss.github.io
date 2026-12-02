@@ -5,16 +5,37 @@ description: Hackathon wins, projects, and mentorship.
 ---
 <section class="screen">
   <h1>Hackathon wins</h1>
-  <ul class="grid">
-  {% for entry in site.data.projects %}
-    {% if entry[1].win %}
-      {% assign slug = entry[0] %}
-      {% include project-card.html slug=slug %}
-    {% endif %}
-  {% endfor %}
-  </ul>
-  <h2>Other hackathon work</h2>
-  <p><a href="/projects/nasa-space-apps/">NASA Space Apps</a> · Builds and review archive</p>
-  <h2>Mentorship</h2>
-  <p>Gemma Hackathon, a hackathon hosted at Redesign Health, and Latino Hackathon.</p>
+  <p class="intro"><a href="#wins">9 wins</a> · <a href="#finalists">3 top-10 finishes</a> · <a href="#mentorship">3 hackathons mentored</a></p>
+  <section id="wins" class="writing-category">
+    <h2>Wins</h2>
+    <ul class="writing-list">
+      <li><a href="https://devpost.com/software/footnote-ai">Footnote AI</a><small>winner, Creator Economy Hack by You.com.</small></li>
+      <li><a href="https://www.linkedin.com/posts/roshansharmaofficial_hackathon-ai-cad-activity-7431478598596960257-9VCF">ParaGraph AI</a><small>Most Technical, Tech@NYU Buildathon.</small></li>
+      <li><a href="https://www.linkedin.com/posts/roshansharmaofficial_excited-to-share-that-we-won-the-iac-edge-activity-7500371929271435264-dQCy">IAC Edge Hack4NY</a><small>1st place.</small></li>
+      <li><a href="https://www.linkedin.com/posts/roshansharmaofficial_ai-agenticai-opensource-activity-7474989210312187904-cqkL">SAGE</a><small>AESIA track winner, UN Tech Over.</small></li>
+      <li><a href="https://devpost.com/software/neurocast-ai-autonomous-stroke-intervention-system">NeuroCast AI</a><small>Best Solo Hacker, NexHacks.</small></li>
+      <li><a href="https://devpost.com/software/careline-ai">CareLine AI</a><small>2nd place (solo), Arya Health × Twilio.</small></li>
+      <li><a href="https://www.linkedin.com/in/roshansharmaofficial/#honors-and-awards">Software Factory</a><small>2nd place, SuperPlane × Render.</small></li>
+      <li><a href="https://www.linkedin.com/posts/fordham-gabelli-school-of-business_a-huge-congratulations-to-gabelli-school-activity-7395438299999334400-WeHa">Fintech Agent</a><small>2nd place, Agents + Money.</small></li>
+      <li><a href="https://www.linkedin.com/posts/roshansharmaofficial_very-excited-to-share-that-our-team-consisting-activity-7494568382441103360-x8vX">Project Winnow</a><small>3rd place, Robotics Hackathon.</small></li>
+    </ul>
+  </section>
+  <section id="finalists" class="writing-category">
+    <h2>Top-10 finishes</h2>
+    <ul class="writing-list">
+      <li><a href="https://www.linkedin.com/posts/roshansharmaofficial_agenticai-appliedai-aiengineering-activity-7407510007929516032-c8KB">SafeBite AI</a><small>4th overall, Google Cloud × ODSC Agentic AI Hackathon.</small></li>
+      <li><a href="https://www.linkedin.com/posts/roshansharmaofficial_ai-spacetech-hackathon-activity-7429225163801473024-3-YM">Vyuha AI</a><small>top 8 finalist, Iterate × CBS AI Club Hackathon.</small></li>
+      <li><a href="https://luma.com/e9z7dmdj">Dell × NVIDIA Hackathon</a><small>7th place, Builderbase, NYC (2026).</small></li>
+    </ul>
+  </section>
+  <section id="mentorship" class="writing-category">
+    <h2>Hackathons mentored</h2>
+    <ul class="writing-list">
+      <li><a href="https://luma.com/9ujmu9jp">Build with Gemma NYC: On-Device AI for Healthcare</a></li>
+      <li><a href="https://luma.com/jh4djy51">Hackers and Healers Hackathon</a><small>Redesign Health</small></li>
+      <li><a href="https://luma.com/v4yeidvg">Latinos × AI Hackathon — NYC</a></li>
+    </ul>
+  </section>
+  <p><a href="https://roshan.party/#wins">Hackathon record on roshan.party ↗</a></p>
+  <p><a href="/projects/nasa-space-apps/">NASA Space Apps build and review archive</a></p>
 </section>
