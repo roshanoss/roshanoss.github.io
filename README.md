@@ -1,6 +1,6 @@
 # roshanoss.github.io
 
-Plain HTML and CSS. GitHub Pages serves the repository root from main. There are no build or runtime dependencies.
+Plain HTML and CSS, with a small script for theme and background motion. GitHub Pages serves the repository root from main. There are no build or runtime dependencies.
 
 ## Add an entry
 
