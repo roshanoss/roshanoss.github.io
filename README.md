@@ -16,3 +16,11 @@ For a browser demo, publish static assets in its own project Pages repository an
 Use browser-side processing and IndexedDB for device-local demos. Public read-only data can ship as static JSON. Use a separate service only for shared state, authentication or server-side secrets. Set separate quotas per demo, keep telemetry minimal, and provide sample data if an API is unavailable. Never put secrets in HTML or JavaScript delivered to visitors.
 
 In Settings → Pages, select **Deploy from a branch**, **main**, and **/(root)**.
+
+## Portfolio design
+
+- Keep the landing screen focused on the name, a short introduction, and one primary action.
+- Use the shared system font, near-black default, neutral light theme, and persistent theme switch.
+- Keep each route to a single focused view where space permits. Allow natural scrolling for smaller screens and larger text.
+- Place space illustrations in the decorative canvas behind the content. Keep text readable in both themes and motion subtle and optional through the system reduced-motion preference.
+- Keep the site dependency-free. Use the same navigation and typography on new pages.

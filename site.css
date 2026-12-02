@@ -54,3 +54,7 @@ a:hover,[aria-current=page]{color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){main{animation:arrive .4s ease-out both}.panel:target{animation:arrive .28s ease-out both}}
 @keyframes arrive{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#stars,.theme span::before{transition:none}#stars{transform:none}}
+
+#stars{opacity:.94}
+:root[data-theme=light] #stars{opacity:.68}
+.hero{width:100%}
