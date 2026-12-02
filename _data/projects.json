@@ -13,7 +13,31 @@
       "Record the script",
       "Edit captions and export"
     ],
-    "decision": "The main design choice was to keep recording and editorial decisions with the creator. The MCP interface can prepare a session and hand it off to the local studio."
+    "decision": "The main design choice was to keep recording and editorial decisions with the creator. The MCP interface can prepare a session and hand it off to the local studio.",
+    "story": "A creator needs to publish a credible short video. They can review the evidence, record in their own voice, and edit the captions before exporting.",
+    "flow": [
+      {
+        "title": "Research session",
+        "description": "Collect a dated source and the passage behind the claim."
+      },
+      {
+        "title": "MCP handoff",
+        "description": "Pass the prepared script into the local studio."
+      },
+      {
+        "title": "Recording",
+        "description": "Read from the Mac teleprompter and capture a take."
+      },
+      {
+        "title": "Cut room",
+        "description": "Edit captions and export a vertical video."
+      }
+    ],
+    "source": {
+      "scope": "App source is private. This tree covers the public download site.",
+      "repository": "roshanoss/footnote-downloads",
+      "revision": "9aed869399d2e6cc931ddaada63dcf9109c12747"
+    }
   },
   "sage": {
     "title": "SAGE",
@@ -28,7 +52,31 @@
       "Generate code",
       "Review findings"
     ],
-    "decision": "The split matters because request intent and code behavior are different things to evaluate. The audit trail gives a reviewer context for both."
+    "decision": "The split matters because request intent and code behavior are different things to evaluate. The audit trail gives a reviewer context for both.",
+    "story": "A team using a coding agent needs a record of which requests were allowed and what the generated code review found.",
+    "flow": [
+      {
+        "title": "Coding request",
+        "description": "Send the proposed task through the governance layer."
+      },
+      {
+        "title": "Policy decision",
+        "description": "Evaluate the request and record the result."
+      },
+      {
+        "title": "Coding agent",
+        "description": "Generate code for requests allowed to proceed."
+      },
+      {
+        "title": "Code review",
+        "description": "Report findings for inspection."
+      }
+    ],
+    "source": {
+      "scope": "MIT-licensed source",
+      "repository": "Olustar/supervisory-agentic-governance-engine",
+      "revision": "d7fa81f51bbb14f45c039252ed621f06f2c9c744"
+    }
   },
   "opencomputemesh": {
     "title": "OpenComputeMesh",
@@ -42,7 +90,32 @@
       "Assign an inference request",
       "Record usage and response timings"
     ],
-    "decision": "The useful benchmark compares the same model and input on both paths and records hardware, network conditions, and time to first token. The project page can grow with reproducible measurements as they become available."
+    "decision": "The useful benchmark compares the same model and input on both paths and records hardware, network conditions, and time to first token. The project page can grow with reproducible measurements as they become available.",
+    "story": "A developer wants to run a model on a teammate’s machine and compare remote inference with a local run using matching inputs and measured timings.",
+    "flow": [
+      {
+        "title": "Browser or API client",
+        "description": "Submit an inference request."
+      },
+      {
+        "title": "FastAPI coordinator",
+        "description": "Assign a job to a node. SQLite WAL holds job state and receipts."
+      },
+      {
+        "title": "Python or Rust node",
+        "description": "Connect over an outbound WebSocket and run inference via the local runtime."
+      },
+      {
+        "title": "Result and receipt",
+        "description": "Stream tokens back and record usage and timings."
+      }
+    ],
+    "source": {
+      "scope": "Apache-2.0 source",
+      "repository": "roshanoss/opencomputemesh",
+      "revision": "91f0b2764a9397a04150ee0a58cc2e0579bc72c8",
+      "doc": "docs/ARCHITECTURE.md"
+    }
   },
   "nasa-space-apps": {
     "title": "NASA Space Apps",
@@ -57,6 +130,31 @@
       "Publish the review material",
       "Link versioned evidence"
     ],
-    "decision": "Keeping evidence tied to versions makes changes easier to review without losing earlier context."
+    "decision": "Keeping evidence tied to versions makes changes easier to review without losing earlier context.",
+    "story": "A learner wants to see how operating decisions affect a Mars mission. They can change pace and observe the resulting work, power, and dose in the simulation.",
+    "flow": [
+      {
+        "title": "Preflight",
+        "description": "Choose a pace and explicitly start the mission."
+      },
+      {
+        "title": "Godot controller",
+        "description": "Route pace and pause inputs to the typed GDScript model."
+      },
+      {
+        "title": "Deterministic simulation",
+        "description": "Advance work, fatigue, dust, energy, and dose."
+      },
+      {
+        "title": "HUD and debrief",
+        "description": "Read the shared snapshot and explain the outcome."
+      }
+    ],
+    "source": {
+      "scope": "Public project repository",
+      "repository": "roshanoss/NASA-SPACE-APPS-HACKATHON-2026",
+      "revision": "4e374e8293604a898d2203cf60b088ed27ef46a0",
+      "doc": "docs/ARCHITECTURE.md"
+    }
   }
 }

@@ -13,8 +13,25 @@ layout: "site"
     <div class="actions"><a class="button" href="{{ project.url | escape }}">{{ project.label | escape }}</a>{% if project.secondary %}<a href="{{ project.secondary | escape }}">GitHub</a>{% endif %}</div>
   </section>
   <section id="design" class="panel">
+    {% if project.story %}<h2>User story</h2><p>{{ project.story | escape }}</p>{% endif %}
     <h2>How it works</h2><p>{{ project.design | escape }}</p>
     <ol class="steps">{% for step in project.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+    {% if project.flow %}
+    <figure class="system-flow">
+      <figcaption>Architecture flow</figcaption>
+      <ol>{% for node in project.flow %}<li><strong>{{ node.title | escape }}</strong><span>{{ node.description | escape }}</span></li>{% endfor %}</ol>
+      {% if project.source.doc %}<a href="https://github.com/{{ project.source.repository }}/blob/{{ project.source.revision }}/{{ project.source.doc }}">Read the architecture notes</a>{% endif %}
+    </figure>
+    {% endif %}
+    {% if project.source %}
+    <details class="source-tree" data-repo="{{ project.source.repository | escape }}" data-revision="{{ project.source.revision | escape }}">
+      <summary>Explore the codebase</summary>
+      <p>{{ project.source.scope | escape }}</p>
+      <p><a href="https://github.com/{{ project.source.repository }}/tree/{{ project.source.revision }}">Browse this revision on GitHub</a></p>
+      <div class="tree-viewport" role="region" tabindex="0" aria-label="Repository file tree"><p role="status">The file tree loads when opened.</p></div>
+    </details>
+    <script src="/code-tree.js?v={{ site.time | date: '%s' }}" defer></script>
+    {% endif %}
   </section>
   <section id="decision" class="panel"><h2>Engineering decision</h2><p>{{ project.decision | escape }}</p></section>
   <section id="related" class="panel">

@@ -55,3 +55,18 @@ a:hover,[aria-current=page]{color:var(--accent)}
 @keyframes arrive{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#stars,.theme span::before{transition:none}}
 
+
+.system-flow{margin:1.2rem 0}
+.system-flow figcaption{font-weight:700;margin-bottom:.55rem}
+.system-flow ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;padding:0;list-style:none;counter-reset:flow}
+.system-flow li{counter-increment:flow;border:1px solid var(--line);padding:.65rem .75rem;border-radius:.25rem}
+.system-flow li strong::before{content:counter(flow) " → ";color:var(--muted)}
+.system-flow span{display:block;color:var(--muted);font-size:.88rem}
+.source-tree{border-top:1px solid var(--line);padding-top:.7rem}
+.source-tree summary,.tree-viewport summary{cursor:pointer}
+.source-tree p{margin:.5rem 0;color:var(--muted)}
+.tree-viewport{max-height:19rem;overflow:auto;border:1px solid var(--line);border-radius:.25rem;padding:.55rem .8rem;font:.85rem/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
+.tree-viewport ul{list-style:none;padding-left:1rem;margin:0}
+.tree-viewport>ul{padding-left:0}
+.card small{display:block;margin-top:.3rem;color:var(--muted);font-size:.75rem}
+@media(max-width:32rem){.system-flow ol{grid-template-columns:1fr}}

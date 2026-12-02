@@ -1,10 +1,10 @@
 ---
 layout: "site"
-title: "Work"
+title: "Open-source projects"
 description: "Software projects, engineering decisions, open-source contributions, and demos by Roshan Sharma."
 ---
 <section class="screen">
-  <h1>Selected work</h1>
+  <h1>Open-source projects</h1>
   <ul class="grid">
     {% for entry in site.data.projects %}
       {% assign project = entry[1] %}
@@ -12,6 +12,7 @@ description: "Software projects, engineering decisions, open-source contribution
         <span class="label">{{ project.tag | escape }}</span>
         <h3>{{ project.title | escape }} <span aria-hidden="true">↗</span></h3>
         <p>{{ project.description | escape }}</p>
+        <small>{{ project.source.scope | escape }}</small>
       </a></li>
     {% endfor %}
   </ul>

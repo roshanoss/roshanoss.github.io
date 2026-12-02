@@ -11,7 +11,7 @@ A public index of my software projects, engineering writing, open-source contrib
 
 GitHub Pages builds the site from `main` using Jekyll. The published site uses HTML, CSS, and a small script. The shared layout in `_layouts/site.html` owns navigation, theme controls, background, and build-versioned assets. `_layouts/project.html` owns project sections. To preview locally with Jekyll installed, run `jekyll serve`.
 
-To add a project, put its content in `_data/projects.json` and add a `projects/<slug>/index.html` file using the project layout. Project cards, related links, and the sitemap render from these sources. Link to public demos and release downloads from the project record.
+To add a project, put its content in `_data/projects.json` and add a `projects/<slug>/index.html` file using the project layout. Project cards, related links, and the sitemap render from these sources. Link to public demos and release downloads from the project record. Use `story` for the user outcome and `flow` for the technical handoffs. For the codebase explorer, add `source` with a public GitHub repository, full commit SHA, and a scope or license label. An optional `doc` path links to deeper architecture notes at the same revision. Omit `source` when there is no public repository to show.
 
 ## Design
 
