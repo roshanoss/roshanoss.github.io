@@ -1,26 +1,22 @@
-# roshanoss.github.io
+# Roshan Sharma’s portfolio
 
-Plain HTML and CSS, with a small script for theme and background motion. GitHub Pages serves the repository root from main. There are no build or runtime dependencies.
+A public index of my software projects, engineering writing, open-source contributions, and demos.
 
-## Add an entry
+- [Visit the portfolio](https://roshanoss.github.io/)
+- [Explore projects](https://roshanoss.github.io/work/)
+- [Read engineering notes](https://roshanoss.github.io/writing/)
+- [Try the demos](https://roshanoss.github.io/demos/)
 
-1. Copy an existing project folder to projects/your-slug/ and edit its index.html.
-2. Add one card to the relevant index and link related entries inline.
-3. Put small diagrams alongside the page, with accompanying text or alt text. Use GitHub Releases for genuine release binaries and link to videos on their existing host.
-4. Keep slugs stable and retain an HTML redirect if a page moves. Serve the root locally using `python3 -m http.server 8000`.
+## Site maintenance
 
-For a browser demo, publish static assets in its own project Pages repository and link from /demos/. Existing project Pages paths are reserved. Keep private drafts and backend source in their own repos.
+The site uses plain HTML, shared CSS, and a small script for the theme switch and decorative canvas. GitHub Pages serves `main` from the repository root. Preview locally with `python3 -m http.server 8000`.
 
-## Backend options
+To add a project, copy an existing project directory, give it a stable URL, and update the work index and sitemap. Link to existing demos and release downloads from their project pages.
 
-Use browser-side processing and IndexedDB for device-local demos. Public read-only data can ship as static JSON. Use a separate service only for shared state, authentication or server-side secrets. Set separate quotas per demo, keep telemetry minimal, and provide sample data if an API is unavailable. Never put secrets in HTML or JavaScript delivered to visitors.
+## Design
 
-In Settings → Pages, select **Deploy from a branch**, **main**, and **/(root)**.
+Use the shared system fonts, near-black default, neutral light theme, and persistent theme switch. Keep the landing screen to a short introduction and one primary action. Give each new page one clear purpose and let content scroll naturally on small screens or with larger text. Keep the orbital illustration decorative and respect reduced-motion preferences.
 
-## Portfolio design
+## Publishing
 
-- Keep the landing screen focused on the name, a short introduction, and one primary action.
-- Use the shared system font, near-black default, neutral light theme, and persistent theme switch.
-- Keep each route to a single focused view where space permits. Allow natural scrolling for smaller screens and larger text.
-- Place space illustrations in the decorative canvas behind the content. Keep text readable in both themes and motion subtle and optional through the system reduced-motion preference.
-- Keep the site dependency-free. Use the same navigation and typography on new pages.
+Treat every tracked file and commit as public. Add only material intended for publication and verify links resolve to the intended public destinations. Keep credentials, personal contact details, unpublished drafts, and private project material outside this repository. Use a GitHub noreply address for public commits if you want your email address kept private.
