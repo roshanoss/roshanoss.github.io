@@ -13,6 +13,8 @@ GitHub Pages builds the site from `main` using Jekyll. The published site uses H
 
 To add a project, put its content in `_data/projects.json` and add a `projects/<slug>/index.html` file using the project layout. Project cards, related links, and the sitemap render from these sources. Link to public demos and release downloads from the project record. Use `story` for the user outcome and `flow` for the technical handoffs. For the codebase explorer, add `source` with a public GitHub repository, full commit SHA, and a scope or license label. An optional `doc` path links to deeper architecture notes at the same revision. Omit `source` when there is no public repository to show.
 
+Choose featured projects with `highlight` in the project record. Add writing to `_data/writing.json` with a category and an ISO publication date when known, or an empty date otherwise. The homepage shows four entries and the archive groups them by category. Maintain upstream PR links in `_data/contributions.json`.
+
 ## Design
 
 Use the shared system fonts, near-black default, neutral light theme, and persistent theme switch. Keep the landing screen to a short introduction and one primary action. Give each new page one clear purpose and let content scroll naturally on small screens or with larger text. Keep the procedural starfield behind the content and respect reduced-motion preferences.

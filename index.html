@@ -3,4 +3,12 @@ layout: "site"
 title: "Open-source projects and writing"
 description: "Software projects, engineering decisions, open-source contributions, and demos by Roshan Sharma."
 ---
-<section class="screen hero"><p class="label">Software engineer · New York City</p><h1>Roshan<br>Sharma.</h1><p class="intro">I engineer AI runtimes and distributed compute, from protocol design to production tooling.</p><a class="button" href="/work/">Explore open-source projects <span aria-hidden="true">↗</span></a></section>
+<div class="home-grid">
+<section class="screen hero"><p class="label">Software engineer · New York City</p><h1>Roshan <br>Sharma.</h1><p class="intro">I engineer AI runtimes and distributed compute, from protocol design to production tooling.</p><a class="button" href="/work/">Explore open-source projects <span aria-hidden="true">↗</span></a></section>
+<aside class="writing-panel" aria-labelledby="home-writing">
+  <h2 id="home-writing">Writing</h2>
+  {% assign entries = site.data.writing | sort: 'date' | reverse %}
+  {% include writing-list.html entries=entries count=4 %}
+  <a class="writing-more" href="/writing/">All writing ↗</a>
+</aside>
+</div>

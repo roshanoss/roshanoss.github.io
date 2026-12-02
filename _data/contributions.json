@@ -1,0 +1,17 @@
+[
+  {
+    "project": "Apple MLX",
+    "title": "Validate GGUF tensor dimensions",
+    "url": "https://github.com/ml-explore/mlx/pull/4378"
+  },
+  {
+    "project": "Ray",
+    "title": "Use the worker-local GCS client in JobSupervisor",
+    "url": "https://github.com/ray-project/ray/pull/65686"
+  },
+  {
+    "project": "Roboflow RF-DETR",
+    "title": "Align development and test documentation with CI",
+    "url": "https://github.com/roboflow/rf-detr/pull/1407"
+  }
+]

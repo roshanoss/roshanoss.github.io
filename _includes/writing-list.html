@@ -1,0 +1,3 @@
+<ul class="writing-list">{% for entry in include.entries limit:include.count %}
+<li><a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a><small>{% unless include.grouped %}{{ entry.category | escape }}{% endunless %}{% if entry.date != '' %}{% unless include.grouped %} · {% endunless %}<time datetime="{{ entry.date }}">{{ entry.date | date: "%b %-d, %Y" }}</time>{% endif %}</small></li>
+{% endfor %}</ul>

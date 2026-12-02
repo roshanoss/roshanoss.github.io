@@ -70,3 +70,16 @@ a:hover,[aria-current=page]{color:var(--accent)}
 .tree-viewport>ul{padding-left:0}
 .card small{display:block;margin-top:.3rem;color:var(--muted);font-size:.75rem}
 @media(max-width:32rem){.system-flow ol{grid-template-columns:1fr}}
+
+.home-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(14rem,1fr);align-items:center;gap:clamp(1.5rem,5vw,4rem)}
+.writing-panel{background:var(--base);border:1px solid var(--line);border-radius:.35rem;padding:1rem 1.15rem}
+.writing-panel h2,.writing-category h2{margin-bottom:.4rem}
+.writing-list{list-style:none;margin:0;padding:0}
+.writing-list li{border-top:1px solid var(--line);padding:.55rem 0}
+.writing-list a,.writing-list small{display:block}
+.writing-list small{color:var(--muted);font-size:.76rem}
+.writing-list small:empty{display:none}
+.writing-more{display:inline-block;margin-top:.45rem;font-size:.88rem}
+.writing-category+.writing-category{margin-top:1.35rem}
+.grid>li>small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:.65rem}
+@media(max-width:48rem){.home-grid{grid-template-columns:1fr;gap:1.5rem}.home-grid .hero h1 br{display:none}.home-grid .hero h1{font-size:clamp(2.6rem,9vw,4.75rem)}}

@@ -76,7 +76,9 @@
       "scope": "MIT-licensed source",
       "repository": "Olustar/supervisory-agentic-governance-engine",
       "revision": "d7fa81f51bbb14f45c039252ed621f06f2c9c744"
-    }
+    },
+    "highlight": "AESIA track winner · UN Tech Over",
+    "win": "https://www.linkedin.com/posts/roshansharmaofficial_ai-agenticai-opensource-activity-7474989210312187904-cqkL"
   },
   "opencomputemesh": {
     "title": "OpenComputeMesh",
@@ -115,7 +117,8 @@
       "repository": "roshanoss/opencomputemesh",
       "revision": "91f0b2764a9397a04150ee0a58cc2e0579bc72c8",
       "doc": "docs/ARCHITECTURE.md"
-    }
+    },
+    "highlight": "Open-source initiative · Apache-2.0"
   },
   "nasa-space-apps": {
     "title": "NASA Space Apps",

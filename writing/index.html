@@ -3,4 +3,14 @@ layout: "site"
 title: "Writing"
 description: "Engineering notes and writing by Roshan Sharma."
 ---
-<h1>Writing</h1><p class="intro">Engineering decisions and the reasoning behind them.</p><ul class="list"><li><a href="/projects/footnote/#decision">Keeping editorial decisions with the creator</a></li><li><a href="/projects/sage/#decision">Checking intent and behavior separately in SAGE</a></li><li><a href="/projects/opencomputemesh/#decision">Designing a fair inference benchmark</a></li></ul>
+<section class="screen">
+  <h1>Writing</h1>
+  {% assign groups = site.data.writing | group_by: 'category' | sort: 'name' %}
+  {% for group in groups %}
+  <section class="writing-category">
+    <h2>{{ group.name | escape }}</h2>
+    {% assign entries = group.items | sort: 'date' | reverse %}
+    {% include writing-list.html entries=entries count=entries.size grouped=true %}
+  </section>
+  {% endfor %}
+</section>

@@ -1,0 +1,7 @@
+{% assign project = site.data.projects[include.slug] %}
+<li><a class="card" href="/projects/{{ include.slug }}/">
+  <span class="label">{{ project.highlight | default: project.tag | escape }}</span>
+  <h3>{{ project.title | escape }} <span aria-hidden="true">↗</span></h3>
+  <p>{{ project.description | escape }}</p>
+  <small>{{ project.source.scope | escape }}</small>
+</a>{% if project.win %}<small><a href="{{ project.win | escape }}">Win announcement</a></small>{% endif %}</li>

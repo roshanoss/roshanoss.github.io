@@ -1,6 +1,9 @@
 ---
 layout: "site"
-title: "Contributions"
+title: "Open-source contributions"
 description: "Open-source contribution links for Roshan Sharma."
 ---
-<h1>Contributions</h1><p class="intro">Explore my merged pull requests in upstream repositories.</p><ul class="list"><li><a href="https://github.com/ml-explore/mlx/pulls?q=is%3Apr+is%3Amerged+author%3Aroshanoss">Apple MLX</a></li><li><a href="https://github.com/ray-project/ray/pulls?q=is%3Apr+is%3Amerged+author%3Aroshanoss">Ray</a></li><li><a href="https://github.com/roboflow/rf-detr/pulls?q=is%3Apr+is%3Amerged+author%3Aroshanoss">Roboflow RF-DETR</a></li></ul>
+<section class="screen">
+<h1>Open-source contributions</h1><p class="intro">Selected merged pull requests in upstream projects.</p>
+<ul class="writing-list">{% for pr in site.data.contributions %}<li><small>{{ pr.project | escape }}</small><a href="{{ pr.url | escape }}">{{ pr.title | escape }} ↗</a></li>{% endfor %}</ul>
+</section>
