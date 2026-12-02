@@ -39,8 +39,8 @@ h3{font-size:1.02rem;line-height:1.25}
 @media(max-width:34rem){.card p,.card .label{display:none}.grid{gap:0 .9rem}.bar nav{gap:.35rem .8rem}.list span{display:block;margin:0}.hero h1{font-size:clamp(3.45rem,15vw,5.8rem)}}
 
 :root[data-theme=light]{color-scheme:light;--base:#f7f7f5;--text:#13151a;--muted:#50545e;--accent:#272d40;--line:#c8ccd1;--button-text:#fff}
-#stars{position:fixed;inset:-3%;width:106%;height:106%;pointer-events:none;opacity:.68;transform:translate(var(--star-x,0px),var(--star-y,0px));transition:transform .75s cubic-bezier(.18,.75,.32,1),opacity .35s ease}
-:root[data-theme=light] #stars{opacity:.26}
+#stars{position:fixed;inset:-3%;width:106%;height:106%;pointer-events:none;opacity:.88;transition:opacity .35s ease}
+:root[data-theme=light] #stars{opacity:.42}
 .shell{position:relative}
 .bar nav{margin-inline-start:auto}
 a:hover,[aria-current=page]{color:var(--accent)}
@@ -53,7 +53,5 @@ a:hover,[aria-current=page]{color:var(--accent)}
 .theme[aria-checked=true] span::before{transform:translateX(1rem)}
 @media(prefers-reduced-motion:no-preference){main{animation:arrive .4s ease-out both}.panel:target{animation:arrive .28s ease-out both}}
 @keyframes arrive{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){#stars,.theme span::before{transition:none}#stars{transform:none}}
+@media(prefers-reduced-motion:reduce){#stars,.theme span::before{transition:none}}
 
-#stars{opacity:.88}
-:root[data-theme=light] #stars{opacity:.42}

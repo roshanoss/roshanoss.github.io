@@ -1,0 +1,24 @@
+---
+layout: "site"
+---
+{% assign project = site.data.projects[page.project] %}
+<article class="article">
+  <p><a href="/work/">All projects</a> / {{ project.tag | escape }}</p>
+  <h1>{{ project.title | escape }}</h1>
+  <p class="intro">{{ project.description | escape }}</p>
+  <nav class="views" aria-label="Project views">
+    <a href="#overview">Overview</a><a href="#design">Design</a><a href="#decision">Tradeoff</a><a href="#related">Related</a>
+  </nav>
+  <section id="overview" class="panel">
+    <div class="actions"><a class="button" href="{{ project.url | escape }}">{{ project.label | escape }}</a>{% if project.secondary %}<a href="{{ project.secondary | escape }}">GitHub</a>{% endif %}</div>
+  </section>
+  <section id="design" class="panel">
+    <h2>How it works</h2><p>{{ project.design | escape }}</p>
+    <ol class="steps">{% for step in project.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+  </section>
+  <section id="decision" class="panel"><h2>Engineering decision</h2><p>{{ project.decision | escape }}</p></section>
+  <section id="related" class="panel">
+    <h2>Related work</h2>
+    <ul class="list">{% for entry in site.data.projects %}{% unless entry[0] == page.project %}<li><a href="/projects/{{ entry[0] }}/">{{ entry[1].title | escape }}</a></li>{% endunless %}{% endfor %}</ul>
+  </section>
+</article>

@@ -9,9 +9,9 @@ A public index of my software projects, engineering writing, open-source contrib
 
 ## Site maintenance
 
-The site uses plain HTML, shared CSS, and a small script for the theme switch and decorative canvas. GitHub Pages serves `main` from the repository root. Preview locally with `python3 -m http.server 8000`.
+GitHub Pages builds the site from `main` using Jekyll. The published site uses HTML, CSS, and a small script. The shared layout in `_layouts/site.html` owns navigation, theme controls, background, and build-versioned assets. `_layouts/project.html` owns project sections. To preview locally with Jekyll installed, run `jekyll serve`.
 
-To add a project, copy an existing project directory, give it a stable URL, and update the work index and sitemap. Link to existing demos and release downloads from their project pages.
+To add a project, put its content in `_data/projects.json` and add a `projects/<slug>/index.html` file using the project layout. Project cards, related links, and the sitemap render from these sources. Link to public demos and release downloads from the project record.
 
 ## Design
 

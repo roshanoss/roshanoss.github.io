@@ -1,0 +1,5 @@
+url: https://roshanoss.github.io
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

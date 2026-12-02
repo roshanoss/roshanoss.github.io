@@ -1,0 +1,62 @@
+{
+  "footnote": {
+    "title": "Footnote Studio",
+    "description": "A local studio for turning a sourced story into a recorded, captioned video.",
+    "tag": "Media tooling",
+    "url": "https://roshanoss.github.io/footnote-downloads/",
+    "label": "Download for Mac",
+    "secondary": "https://github.com/roshanoss/footnote-downloads/releases",
+    "design": "The workflow starts with a claim and the passage that supports it. A creator reviews that passage, records from a teleprompter, then edits captions and exports the video.",
+    "steps": [
+      "Find supporting evidence",
+      "Review claim and passage",
+      "Record the script",
+      "Edit captions and export"
+    ],
+    "decision": "The main design choice was to keep recording and editorial decisions with the creator. The MCP interface can prepare a session and hand it off to the local studio."
+  },
+  "sage": {
+    "title": "SAGE",
+    "description": "A governance layer for AI coding workflows with policy checks before code generation and security review afterward.",
+    "tag": "Agent governance",
+    "url": "https://www.npmjs.com/package/sage-governance",
+    "label": "View the npm package",
+    "design": "SAGE evaluates requests before they reach a coding agent, then records the decision. A separate review examines generated code and surfaces findings.",
+    "steps": [
+      "Evaluate the request",
+      "Record the policy decision",
+      "Generate code",
+      "Review findings"
+    ],
+    "decision": "The split matters because request intent and code behavior are different things to evaluate. The audit trail gives a reviewer context for both."
+  },
+  "opencomputemesh": {
+    "title": "OpenComputeMesh",
+    "description": "A prototype for sharing compute across peers and measuring how remote inference compares with local execution.",
+    "tag": "Distributed systems",
+    "url": "https://github.com/roshanoss/opencomputemesh",
+    "label": "Explore the source",
+    "design": "The design pairs a contributed machine with an inference request and tracks both contribution and usage. Latency and token counts make the comparison inspectable.",
+    "steps": [
+      "Register a peer",
+      "Assign an inference request",
+      "Record usage and response timings"
+    ],
+    "decision": "The useful benchmark compares the same model and input on both paths and records hardware, network conditions, and time to first token. The project page can grow with reproducible measurements as they become available."
+  },
+  "nasa-space-apps": {
+    "title": "NASA Space Apps",
+    "description": "A hackathon project with published builds and versioned review pages.",
+    "tag": "Interactive software",
+    "url": "https://roshanoss.github.io/NASA-SPACE-APPS-HACKATHON-2026/review/",
+    "label": "Open the review archive",
+    "secondary": "https://github.com/roshanoss/NASA-SPACE-APPS-HACKATHON-2026",
+    "design": "The review archive groups the published material by build so someone revisiting a release can inspect the corresponding review.",
+    "steps": [
+      "Build a version",
+      "Publish the review material",
+      "Link versioned evidence"
+    ],
+    "decision": "Keeping evidence tied to versions makes changes easier to review without losing earlier context."
+  }
+}
