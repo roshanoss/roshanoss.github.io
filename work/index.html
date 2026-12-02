@@ -1,10 +1,16 @@
 ---
-layout: "site"
-title: "Open-source projects"
-description: "Software projects, engineering decisions, open-source contributions, and demos by Roshan Sharma."
+layout: site
+title: My OSS initiatives
+description: Open-source initiatives by Roshan Sharma.
 ---
-<section class="screen"><h1>Open-source projects</h1>
-<ul class="grid">
-{% for entry in site.data.projects %}{% if entry[1].highlight %}{% assign slug = entry[0] %}{% include project-card.html slug=slug %}{% endif %}{% endfor %}
-{% for entry in site.data.projects %}{% unless entry[1].highlight %}{% assign slug = entry[0] %}{% include project-card.html slug=slug %}{% endunless %}{% endfor %}
-</ul></section>
+<section class="screen">
+  <h1>My OSS initiatives</h1>
+  <ul class="grid">
+  {% for entry in site.data.projects %}
+    {% if entry[1].initiative %}
+      {% assign slug = entry[0] %}
+      {% include project-card.html slug=slug %}
+    {% endif %}
+  {% endfor %}
+  </ul>
+</section>

@@ -16,14 +16,14 @@
     <header class="bar">
       <a class="brand" href="/">Roshan Sharma</a>
       <nav aria-label="Main navigation">
-        <a href="/work/"{% if page.url == '/work/' or page.project %} aria-current="page"{% endif %}>Open-source projects</a>
-        <a href="/contributions/"{% if page.url == '/contributions/' %} aria-current="page"{% endif %}>Contributions</a>
-        <a href="/demos/"{% if page.url == '/demos/' %} aria-current="page"{% endif %}>Demos</a>
+        <a href="/contributions/"{% if page.url == '/contributions/' %} aria-current="page"{% endif %}>Major open-source contributions</a>
+        <a href="/work/"{% if page.url == '/work/' %} aria-current="page"{% endif %}>My OSS initiatives</a>
+        <a href="/hackathons/"{% if page.url == '/hackathons/' %} aria-current="page"{% endif %}>Hackathon wins</a>
       </nav>
       <button class="theme" type="button" role="switch" aria-label="Light mode" aria-checked="false" hidden><span aria-hidden="true"></span></button>
     </header>
     <main id="main">{{ content }}</main>
-    <footer><a href="/archive/">Archive</a><a href="https://github.com/roshanoss">GitHub</a></footer>
+    <footer><a href="/demos/">Demos</a><a href="/archive/">Archive</a><a href="https://github.com/roshanoss">GitHub</a></footer>
   </div>
 </body>
 </html>

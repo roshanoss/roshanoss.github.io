@@ -1,9 +1,9 @@
 ---
 layout: "site"
-title: "Open-source contributions"
+title: "Major open-source contributions"
 description: "Open-source contribution links for Roshan Sharma."
 ---
 <section class="screen">
-<h1>Open-source contributions</h1><p class="intro">Selected merged pull requests in upstream projects.</p>
+<h1>Major open-source contributions</h1><p class="intro">Selected merged pull requests in upstream projects.</p>
 <ul class="writing-list">{% for pr in site.data.contributions %}<li><small>{{ pr.project | escape }}</small><a href="{{ pr.url | escape }}">{{ pr.title | escape }} ↗</a></li>{% endfor %}</ul>
 </section>

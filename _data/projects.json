@@ -118,7 +118,8 @@
       "revision": "91f0b2764a9397a04150ee0a58cc2e0579bc72c8",
       "doc": "docs/ARCHITECTURE.md"
     },
-    "highlight": "Open-source initiative · Apache-2.0"
+    "highlight": "Open-source initiative · Apache-2.0",
+    "initiative": true
   },
   "nasa-space-apps": {
     "title": "NASA Space Apps",

@@ -1,6 +1,20 @@
 ---
-layout: "site"
-title: "Hackathons"
-description: "Hackathon projects and mentorship."
+layout: site
+title: Hackathon wins
+description: Hackathon wins, projects, and mentorship.
 ---
-<h1>Hackathons</h1><ul class="list"><li><a href="/projects/sage/">SAGE</a> <span>{{ site.data.projects.sage.highlight | escape }}</span> <a href="{{ site.data.projects.sage.win | escape }}">Win announcement</a></li><li><a href="/projects/nasa-space-apps/">NASA Space Apps</a> <span>Builds and review archive</span></li></ul><h2>Mentorship</h2><p>Gemma Hackathon, a hackathon hosted at Redesign Health, and Latino Hackathon.</p>
+<section class="screen">
+  <h1>Hackathon wins</h1>
+  <ul class="grid">
+  {% for entry in site.data.projects %}
+    {% if entry[1].win %}
+      {% assign slug = entry[0] %}
+      {% include project-card.html slug=slug %}
+    {% endif %}
+  {% endfor %}
+  </ul>
+  <h2>Other hackathon work</h2>
+  <p><a href="/projects/nasa-space-apps/">NASA Space Apps</a> · Builds and review archive</p>
+  <h2>Mentorship</h2>
+  <p>Gemma Hackathon, a hackathon hosted at Redesign Health, and Latino Hackathon.</p>
+</section>
