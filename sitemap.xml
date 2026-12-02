@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://roshanoss.github.io/</loc></url>
+  <url><loc>https://roshanoss.github.io/writing/</loc></url>
+  <url><loc>https://roshanoss.github.io/demos/</loc></url>
+  <url><loc>https://roshanoss.github.io/contributions/</loc></url>
+  <url><loc>https://roshanoss.github.io/hackathons/</loc></url>
+  <url><loc>https://roshanoss.github.io/topics/hardware/</loc></url>
   <url><loc>https://roshanoss.github.io/projects/footnote/</loc></url>
   <url><loc>https://roshanoss.github.io/projects/sage/</loc></url>
   <url><loc>https://roshanoss.github.io/projects/opencomputemesh/</loc></url>
   <url><loc>https://roshanoss.github.io/projects/nasa-space-apps/</loc></url>
-  <url><loc>https://roshanoss.github.io/demos/</loc></url>
-  <url><loc>https://roshanoss.github.io/writing/</loc></url>
-  <url><loc>https://roshanoss.github.io/contributions/</loc></url>
-  <url><loc>https://roshanoss.github.io/hackathons/</loc></url>
-  <url><loc>https://roshanoss.github.io/topics/hardware/</loc></url>
+  <url><loc>https://roshanoss.github.io/work/</loc></url>
+  <url><loc>https://roshanoss.github.io/archive/</loc></url>
 </urlset>
