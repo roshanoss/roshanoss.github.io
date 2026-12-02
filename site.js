@@ -7,6 +7,7 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let width = 0;
 let height = 0;
 let stars = [];
+let nebula;
 let lastFrame = 0;
 let rotation = 0;
 let surge = 0;
@@ -35,7 +36,19 @@ function resizeStars() {
   context.setTransform(scale, 0, 0, scale, 0, 0);
   const count = Math.max(105, Math.min(280, Math.round(width * height / 4600)));
   stars = Array.from({ length: count }, () => randomize({}));
+  colorStars();
   drawStars();
+}
+
+function colorStars() {
+  if (!context || !width || !height) return;
+  const x = width * .76;
+  const y = height * .43;
+  const light = root.dataset.theme === "light";
+  nebula = context.createRadialGradient(x, y, 0, x, y, Math.max(width, height) * .55);
+  nebula.addColorStop(0, light ? "#7782bc64" : "#27336eaa");
+  nebula.addColorStop(.48, light ? "#9c78ba38" : "#47245668");
+  nebula.addColorStop(1, "#00000000");
 }
 
 function drawStars() {
@@ -47,7 +60,9 @@ function drawStars() {
   const cosine = Math.cos(rotation);
   const sine = Math.sin(rotation);
   context.clearRect(0, 0, width, height);
-  context.fillStyle = light ? "#3f547d" : "#d7e5ff";
+  context.fillStyle = nebula;
+  context.fillRect(0, 0, width, height);
+  context.fillStyle = light ? "#27376b" : "#e5eeff";
   context.strokeStyle = context.fillStyle;
 
   for (const star of stars) {
@@ -56,11 +71,11 @@ function drawStars() {
     const px = centerX + x * focal / star.z;
     const py = centerY + y * focal / star.z;
     if (px < -10 || px > width + 10 || py < -10 || py > height + 10) continue;
-    const radius = Math.min(2.1, .28 + .2 / star.z) * star.brightness;
+    const radius = Math.min(3.2, .58 + .48 / star.z) * (.64 + .36 * star.brightness);
     const fade = Math.min(1, (1 - star.z) * 9);
-    context.globalAlpha = fade * star.brightness * (px < width * .48 ? .57 : .95);
-    if (surge > .05 && star.z < .65) {
-      const trail = Math.min(.13, surge * .15 / star.z);
+    context.globalAlpha = fade * (.34 + .66 * star.brightness) * (px < width * .48 ? .68 : 1);
+    if (!reducedMotion.matches && star.z < .65) {
+      const trail = Math.min(.20, (.014 + surge * .22) / star.z);
       context.lineWidth = Math.max(.5, radius);
       context.beginPath();
       context.moveTo(px - (px - centerX) * trail, py - (py - centerY) * trail);
@@ -80,8 +95,8 @@ function animate(time) {
   const elapsed = lastFrame ? Math.min((time - lastFrame) / 1000, .05) : 0;
   lastFrame = time;
   if (!elapsed) return;
-  rotation += elapsed * .048;
-  const speed = .037 + surge;
+  rotation += elapsed * .095;
+  const speed = .082 + surge;
   for (const star of stars) {
     star.z -= elapsed * speed;
     if (star.z <= .18) randomize(star, 1);
@@ -104,6 +119,7 @@ function updateMotion() {
 function setTheme(light) {
   root.dataset.theme = light ? "light" : "dark";
   themeSwitch.setAttribute("aria-checked", String(light));
+  colorStars();
   drawStars();
 }
 
