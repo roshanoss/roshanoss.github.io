@@ -4,115 +4,101 @@ const canvas = document.querySelector("#stars");
 const context = canvas.getContext("2d");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function drawStars() {
+let width = 0;
+let height = 0;
+let stars = [];
+let lastFrame = 0;
+let rotation = 0;
+let surge = 0;
+let animation = 0;
+let lookX = 0;
+let lookY = 0;
+
+function randomize(star, depth = Math.random()) {
+  const angle = Math.random() * Math.PI * 2;
+  const distance = Math.sqrt(Math.random()) * 1.3;
+  star.x = Math.cos(angle) * distance;
+  star.y = Math.sin(angle) * distance;
+  star.z = .18 + depth * .82;
+  star.brightness = .25 + Math.random() * .75;
+  return star;
+}
+
+function resizeStars() {
   if (!context) return;
-  const { width, height } = canvas.getBoundingClientRect();
+  const bounds = canvas.getBoundingClientRect();
+  width = bounds.width;
+  height = bounds.height;
   const scale = Math.min(devicePixelRatio || 1, 2);
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
   context.setTransform(scale, 0, 0, scale, 0, 0);
+  const count = Math.max(105, Math.min(280, Math.round(width * height / 4600)));
+  stars = Array.from({ length: count }, () => randomize({}));
+  drawStars();
+}
+
+function drawStars() {
+  if (!context || !width || !height) return;
   const light = root.dataset.theme === "light";
-  const glow = context.createRadialGradient(width * .8, height * .37, 0, width * .8, height * .37, width * .44);
-  glow.addColorStop(0, light ? "#a7afd1" : "#161b34");
-  glow.addColorStop(1, light ? "#a7afd100" : "#161b3400");
-  context.fillStyle = glow;
-  context.fillRect(0, 0, width, height);
-  let seed = 431;
-  function random() {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  }
-  context.fillStyle = light ? "#354068" : "#d4ddff";
-  const count = Math.min(180, Math.round(width * height / 6200));
-  for (let index = 0; index < count; index++) {
-    const x = random() * width;
-    const y = random() * height;
-    const radius = .32 + random() ** 4 * 1.05;
-    context.globalAlpha = (.18 + random() * .7) * (x < width * .52 ? .48 : 1);
+  const centerX = width * .69 + lookX;
+  const centerY = height * .45 + lookY;
+  const focal = Math.min(width, height) * .58;
+  const cosine = Math.cos(rotation);
+  const sine = Math.sin(rotation);
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = light ? "#3f547d" : "#d7e5ff";
+  context.strokeStyle = context.fillStyle;
+
+  for (const star of stars) {
+    const x = star.x * cosine - star.y * sine;
+    const y = star.x * sine + star.y * cosine;
+    const px = centerX + x * focal / star.z;
+    const py = centerY + y * focal / star.z;
+    if (px < -10 || px > width + 10 || py < -10 || py > height + 10) continue;
+    const radius = Math.min(2.1, .28 + .2 / star.z) * star.brightness;
+    const fade = Math.min(1, (1 - star.z) * 9);
+    context.globalAlpha = fade * star.brightness * (px < width * .48 ? .57 : .95);
+    if (surge > .05 && star.z < .65) {
+      const trail = Math.min(.13, surge * .15 / star.z);
+      context.lineWidth = Math.max(.5, radius);
+      context.beginPath();
+      context.moveTo(px - (px - centerX) * trail, py - (py - centerY) * trail);
+      context.lineTo(px, py);
+      context.stroke();
+    }
     context.beginPath();
-    context.arc(x, y, radius, 0, Math.PI * 2);
+    context.arc(px, py, radius, 0, Math.PI * 2);
     context.fill();
   }
   context.globalAlpha = 1;
-  drawOrbits(width, height, light);
 }
 
-function drawOrbits(width, height, light) {
-  const narrow = width < 680;
-  const radius = Math.min(width * (narrow ? .31 : .235), height * .40, 345);
-  if (radius < 1) return;
-  context.save();
-  context.translate(width * (narrow ? .81 : .76), height * (narrow ? .26 : .47));
-  context.rotate(-.24);
-  context.globalAlpha = narrow ? .55 : 1;
-
-  const halo = context.createRadialGradient(0, 0, 0, 0, 0, radius * .82);
-  halo.addColorStop(0, light ? "#b89c7738" : "#ee98694a");
-  halo.addColorStop(.34, light ? "#b89c7717" : "#765ec22e");
-  halo.addColorStop(1, "#8c77bc00");
-  context.fillStyle = halo;
-  context.fillRect(-radius, -radius, 2 * radius, 2 * radius);
-
-  const rings = [
-    { scale: .35, angle: 3.9, size: .026, color: "#c89778" },
-    { scale: .56, angle: 5.5, size: .046, color: "#9cc7f6" },
-    { scale: .77, angle: .73, size: .066, color: "#b49cdb", ringed: true },
-    { scale: 1, angle: 2.48, size: .033, color: "#98afd5" },
-  ];
-  for (const orbit of rings) {
-    const major = radius * orbit.scale;
-    const minor = major * .43;
-    context.strokeStyle = light ? "#535e8b42" : "#adbcf661";
-    context.lineWidth = 1;
-    context.beginPath();
-    context.ellipse(0, 0, major, minor, 0, 0, Math.PI * 2);
-    context.stroke();
+function animate(time) {
+  animation = requestAnimationFrame(animate);
+  if (lastFrame && time - lastFrame < 28) return;
+  const elapsed = lastFrame ? Math.min((time - lastFrame) / 1000, .05) : 0;
+  lastFrame = time;
+  if (!elapsed) return;
+  rotation += elapsed * .048;
+  const speed = .037 + surge;
+  for (const star of stars) {
+    star.z -= elapsed * speed;
+    if (star.z <= .18) randomize(star, 1);
   }
+  surge *= Math.exp(-elapsed * 2.4);
+  drawStars();
+}
 
-  function sphere(x, y, size, color, shade) {
-    const fill = context.createRadialGradient(x - size * .3, y - size * .35, 0, x, y, size);
-    fill.addColorStop(0, "#fff5df");
-    fill.addColorStop(.42, color);
-    fill.addColorStop(1, shade);
-    context.fillStyle = fill;
-    context.beginPath();
-    context.arc(x, y, size, 0, Math.PI * 2);
-    context.fill();
+function updateMotion() {
+  if (animation) cancelAnimationFrame(animation);
+  animation = 0;
+  lastFrame = 0;
+  surge = 0;
+  if (context && !document.hidden && !reducedMotion.matches) {
+    animation = requestAnimationFrame(animate);
   }
-
-  context.shadowColor = "#ffae84";
-  context.shadowBlur = light ? 8 : 25;
-  sphere(0, 0, radius * .09, "#ffd09d", "#ba6851");
-  context.shadowBlur = 0;
-
-  for (const orbit of rings) {
-    const major = radius * orbit.scale;
-    const x = major * Math.cos(orbit.angle);
-    const y = major * .43 * Math.sin(orbit.angle);
-    const size = radius * orbit.size;
-    sphere(x, y, size, orbit.color, light ? "#4f5670" : "#30354e");
-    if (orbit.ringed) {
-      context.strokeStyle = light ? "#696284" : "#d9cdf4";
-      context.beginPath();
-      context.ellipse(x, y, size * 1.65, size * .36, -.18, 0, Math.PI * 2);
-      context.stroke();
-    }
-  }
-
-  const glints = [[.61, -.65, .028], [-.62, -.4, .019], [.97, .36, .023], [.32, .61, .015]];
-  context.strokeStyle = light ? "#6d7eaa" : "#dce2ff";
-  for (const [xFactor, yFactor, scale] of glints) {
-    const x = radius * xFactor;
-    const y = radius * yFactor;
-    const length = radius * scale;
-    context.beginPath();
-    context.moveTo(x - length, y);
-    context.lineTo(x + length, y);
-    context.moveTo(x, y - length);
-    context.lineTo(x, y + length);
-    context.stroke();
-  }
-  context.restore();
+  drawStars();
 }
 
 function setTheme(light) {
@@ -130,35 +116,18 @@ themeSwitch.addEventListener("click", () => {
     localStorage.setItem("portfolio-theme", light ? "light" : "dark");
   } catch {}
 });
-window.addEventListener("resize", drawStars);
-
-let pointerX = 0;
-let pointerY = 0;
-let wheelDrift = 0;
-let settle;
-let frame = 0;
-function moveStars() {
-  if (frame || reducedMotion.matches) return;
-  frame = requestAnimationFrame(() => {
-    frame = 0;
-    canvas.style.setProperty("--star-x", pointerX + "px");
-    canvas.style.setProperty("--star-y", pointerY + wheelDrift + "px");
-  });
-}
+resizeStars();
+updateMotion();
+window.addEventListener("resize", resizeStars);
+document.addEventListener("visibilitychange", updateMotion);
+reducedMotion.addEventListener("change", updateMotion);
 
 window.addEventListener("pointermove", event => {
   if (event.pointerType !== "mouse" || reducedMotion.matches) return;
-  pointerX = (event.clientX / innerWidth - .5) * 14;
-  pointerY = (event.clientY / innerHeight - .5) * 12;
-  moveStars();
+  lookX = (event.clientX / innerWidth - .5) * 18;
+  lookY = (event.clientY / innerHeight - .5) * 14;
 }, { passive: true });
 window.addEventListener("wheel", event => {
   if (event.ctrlKey || reducedMotion.matches) return;
-  wheelDrift = Math.max(-14, Math.min(14, wheelDrift - event.deltaY * .07));
-  moveStars();
-  clearTimeout(settle);
-  settle = setTimeout(() => {
-    wheelDrift = 0;
-    moveStars();
-  }, 160);
+  surge = Math.min(.42, surge + Math.abs(event.deltaY) * .0012);
 }, { passive: true });

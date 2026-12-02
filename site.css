@@ -55,6 +55,5 @@ a:hover,[aria-current=page]{color:var(--accent)}
 @keyframes arrive{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#stars,.theme span::before{transition:none}#stars{transform:none}}
 
-#stars{opacity:.94}
-:root[data-theme=light] #stars{opacity:.68}
-.hero{width:100%}
+#stars{opacity:.88}
+:root[data-theme=light] #stars{opacity:.42}

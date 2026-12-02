@@ -15,7 +15,7 @@ To add a project, copy an existing project directory, give it a stable URL, and 
 
 ## Design
 
-Use the shared system fonts, near-black default, neutral light theme, and persistent theme switch. Keep the landing screen to a short introduction and one primary action. Give each new page one clear purpose and let content scroll naturally on small screens or with larger text. Keep the orbital illustration decorative and respect reduced-motion preferences.
+Use the shared system fonts, near-black default, neutral light theme, and persistent theme switch. Keep the landing screen to a short introduction and one primary action. Give each new page one clear purpose and let content scroll naturally on small screens or with larger text. Keep the procedural starfield behind the content and respect reduced-motion preferences.
 
 ## Publishing
 
