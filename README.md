@@ -14,3 +14,5 @@ For a browser demo, publish static assets in its own project Pages repository an
 ## Backend options
 
 Use browser-side processing and IndexedDB for device-local demos. Public read-only data can ship as static JSON. Use a separate service only for shared state, authentication or server-side secrets. Set separate quotas per demo, keep telemetry minimal, and provide sample data if an API is unavailable. Never put secrets in HTML or JavaScript delivered to visitors.
+
+In Settings → Pages, select **Deploy from a branch**, **main**, and **/(root)**.
